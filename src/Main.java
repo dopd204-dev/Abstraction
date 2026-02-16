@@ -2,22 +2,38 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Motorcycle m1 = new Motorcycle("Ямаха", "Черный", 280, 150);
-        Motorcycle m2 = new Motorcycle("Хонда", "Красный", 260, 140);
 
-        Truck t1 = new Truck("Вольво", "Белый", 120, 10000);
-        Truck t2 = new Truck("MAN", "Синий", 110, 12000);
+        Doctor doctor = new Doctor(
+                "Айбек", 35, 10, 60000,
+                "Терапия", "Кардиолог", 120
+        );
 
-        Bus b1 = new Bus("Мерседес", "Желтый", 100, 45);
-        Bus b2 = new Bus("Ивеко", "Зеленый", 95, 50);
+        Nurse nurse = new Nurse(
+                "Алина", 28, 5, 35000,
+                "Хирургия", "Түнкү смена", "Палата №3"
+        );
 
-        m1.gas();
-        m1.brake();
+        Surgeon surgeon = new Surgeon(
+                "Нурлан", 42, 15, 90000,
+                "Хирургия", 300, "Нейрохирург"
+        );
 
-        t1.gas();
-        t1.brake();
+        System.out.println("=== Доктор ===");
+        doctor.introduceYourself();
+        doctor.performDuties();
+        System.out.println("График: " + doctor.getWorkSchedule());
+        System.out.println("Премия: " + doctor.calculateBonus() + " сом");
 
-        b1.gas();
-        b1.brake();
+        System.out.println("\n=== Медсестра ===");
+        nurse.introduceYourself();
+        nurse.performDuties();
+        System.out.println("График: " + nurse.getWorkSchedule());
+        System.out.println("Премия: " + nurse.calculateBonus() + " сом");
+
+        System.out.println("\n=== Хирург ===");
+        surgeon.introduceYourself();
+        surgeon.performDuties();
+        System.out.println("График: " + surgeon.getWorkSchedule());
+        System.out.println("Премия: " + surgeon.calculateBonus() + " сом");
     }
         }
